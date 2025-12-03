@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore Users</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/explore.css" />
+  <link rel="stylesheet" href="../css/nav_Bar.css">
+</head>
+
+<body>
+  <div id="navbar-placeholder"></div>
+
+  <script>
+    fetch('nav_bar.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar-placeholder').innerHTML = data;
+
+        // Initialize search logic (your existing function)
+        if (typeof initNavbarSearch === "function") {
+          initNavbarSearch();
+        }
+
+        // Highlight active nav link
+        const path = window.location.pathname.split('/').pop(); // e.g., 'home.html'
+        const navLinks = document.querySelectorAll('.nav-item');
+
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          if (href === path) {
+            link.classList.add('active');
+          }
+        });
+
+        // Logout button
+        document.getElementById('logout-btn')?.addEventListener('click', () => {
+          localStorage.clear();
+          window.location.href = 'login.html';
+        });
+      });
+  </script>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore Users</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/explore.css" />
+    <link rel="stylesheet" href="../css/nav_Bar.css">
+  </head>
+
+  <body>
+    <div id="navbar-placeholder"></div>
+
+    <script>
+      fetch('nav_bar.html')
+        .then(res => res.text())
+        .then(data => {
+          document.getElementById('navbar-placeholder').innerHTML = data;
+
+          // Initialize search logic (your existing function)
+          if (typeof initNavbarSearch === "function") {
+            initNavbarSearch();
+          }
+
+          // Highlight active nav link
+          const path = window.location.pathname.split('/').pop(); // e.g., 'home.html'
+          const navLinks = document.querySelectorAll('.nav-item');
+
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === path) {
+              link.classList.add('active');
+            }
+          });
+
+          // Logout button
+          document.getElementById('logout-btn')?.addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'login.html';
+          });
+        });
+    </script>
+
+
+    <script src="../js/navbarSearch.js"></script>
+
+    <div class="container py-4" style="max-width: 800px; margin: auto;">
+      <!DOCTYPE html>
+      <html lang="en">
+
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Explore Users</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="../css/explore.css" />
+        <link rel="stylesheet" href="../css/nav_Bar.css">
+      </head>
+
+      <body>
+        <div id="navbar-placeholder"></div>
+
+        <script>
+          fetch('nav_bar.html')
+            .then(res => res.text())
+            .then(data => {
+              document.getElementById('navbar-placeholder').innerHTML = data;
+
+              // Initialize search logic (your existing function)
+              if (typeof initNavbarSearch === "function") {
+                initNavbarSearch();
+              }
+
+              // Highlight active nav link
+              const path = window.location.pathname.split('/').pop(); // e.g., 'home.html'
+              const navLinks = document.querySelectorAll('.nav-item');
+
+              navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === path) {
+                  link.classList.add('active');
+                }
+              });
+
+              // Logout button
+              document.getElementById('logout-btn')?.addEventListener('click', () => {
+                localStorage.clear();
+                window.location.href = 'login.html';
+              });
+            });
+        </script>
+
+
+        <script src="../js/navbarSearch.js"></script>
+
+        <div class="container py-4" style="max-width: 800px; margin: auto;">
+          <h3>Explore Users</h3>
+          <div id="users-container" class="row">
+            <!-- Non-friends will be displayed here -->
+          </div>
+        </div>
+
+        <div id="toast-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 1055;"></div>
+
+        <script>
+          function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast align-items-center text-white bg-${type} border-0 show`;
+            toast.role = 'alert';
+            toast.ariaLive = 'assertive';
+            toast.ariaAtomic = 'true';
+
+            toast.innerHTML = `
+      <div class="d-flex">
+        <div class="toast-body">
+          ${message}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    `;
+
+            container.appendChild(toast);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+              toast.classList.remove('show');
+              setTimeout(() => toast.remove(), 150);
+            }, 3000);
+          }
+
+          document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem('token');
+            const expiry = localStorage.getItem('tokenExpiry');
+
+            if (!token || !expiry || Date.now() > Number(expiry)) {
+              localStorage.clear();
+              window.location.href = 'login.html';
+              return;
+            }
+
+            fetch("http://localhost:5000/api/user/explore", {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                const container = document.getElementById("users-container");
+                container.innerHTML = "";
+
+                if (!data.users || data.users.length === 0) {
+                  container.innerHTML = "<p class='text-center'>No users to explore at the moment.</p>";
+                  return;
+                }
+
+                data.users.forEach((user) => {
+                  const avatarUrl = user.avatar
+                    ? `http://localhost:5000/uploads/avatars/${user.avatar}`
+                    : '../images/default_profile.png';
+
+                  let btnText = "Follow";
+                  let btnClass = "btn-primary";
+                  let action = "follow";
+
+                  if (user.friend_status === 'sent') {
+                    btnText = "Remove Request";
+                    btnClass = "btn-secondary";
+                    action = "cancel";
+                  } else if (user.friend_status === 'received') {
+                    btnText = "Accept Request";
+                    btnClass = "btn-success";
+                    action = "accept";
+                  } else if (user.friend_status === 'friends') {
+                    btnText = "Unfollow";
+                    btnClass = "btn-outline-danger";
+                    action = "unfollow";
+                  }
+
+                  const userCard = document.createElement("div");
+                  userCard.className = "col-12 col-sm-6 col-md-4 mb-3";
+
+                  userCard.innerHTML = `
+            <div class="card shadow-sm" style="cursor: pointer;" data-id="${user.id}">
+              <img src="${avatarUrl}" class="card-img-top" alt="${user.username}" onerror="this.onerror=null;this.src='../images/default_profile.png';">
+              <div class="card-body">
+                <h5 class="card-title">${user.name}</h5>
+                <p class="card-text">@${user.username}</p>              
+                <button class="btn ${btnClass} action-btn"
+                        data-id="${user.id}" data-action="${action}">
+                  ${btnText}
+                </button>
+              </div>
+            </div>
+          `;
+
+                  container.appendChild(userCard);
+
+                  const cardElement = userCard.querySelector(".card");
+                  const button = cardElement.querySelector(".action-btn");
+
+                  // 🔗 Handle card click (Navigate to profile)
+                  cardElement.addEventListener("click", (event) => {
+                    if (!event.target.classList.contains("action-btn")) {
+                      window.location.href = `../views/user-profile.html?userId=${user.id}`;
+                    }
+                  });
+
+                  // 🧭 Handle action button click
+                  button.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    const currentAction = button.getAttribute("data-action");
+                    const userId = button.getAttribute("data-id");
+                    handleAction(userId, currentAction, button);
+                  });
+                });
+              })
+              .catch((err) => {
+                console.error("Error fetching users:", err);
+              });
+          });
+
+          function handleAction(userId, action, button) {
+            const token = localStorage.getItem("token");
+            let url = "";
+            let method = "POST";
+            let body = null;
+
+            if (action === "follow") {
+              url = `http://localhost:5000/api/friends/send-request/${userId}`;
+            } else if (action === "cancel") {
+              url = `http://localhost:5000/api/friends/cancel-request/${userId}`;
+              method = "DELETE";
+            } else if (action === "accept") {
+              url = `http://localhost:5000/api/friends/respond-request`;
+              body = JSON.stringify({ senderId: userId, action: "accepted" });
+            } else if (action === "unfollow") {
+              url = `http://localhost:5000/api/friends/remove/${userId}`;
+              method = "DELETE";
+            }
+
+            fetch(url, {
+              method: method,
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+              },
+              body: body,
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                // Update button state based on action
+                if (action === "follow") {
+                  updateButton(button, "Remove Request", "btn-secondary", "cancel");
+                  showToast("Friend request sent!", "success");
+                } else if (action === "cancel") {
+                  updateButton(button, "Follow", "btn-primary", "follow");
+                  showToast("Request cancelled.", "info");
+                } else if (action === "accept") {
+                  updateButton(button, "Unfollow", "btn-outline-danger", "unfollow");
+                  showToast("Friend request accepted!", "success");
+                } else if (action === "unfollow") {
+                  updateButton(button, "Follow", "btn-primary", "follow");
+                  showToast("Unfollowed user.", "warning");
+                }
+              })
+              .catch((err) => {
+                console.error("Action failed:", err);
+                showToast("Something went wrong.", "danger");
+              });
+          }
+
+          function updateButton(button, text, className, action) {
+            button.textContent = text;
+            button.className = `btn ${className} action-btn`;
+            button.setAttribute("data-action", action);
+          }
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      </body>
+
+      </html>

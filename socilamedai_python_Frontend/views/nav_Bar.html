@@ -1,0 +1,66 @@
+<!-- File: navbar.html -->
+<div class="navbar"
+  style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background-color: #f8f8f8; position: relative;">
+
+  <!-- Left: Logo and Search -->
+  <div class="logo-search" style="display: flex; align-items: center; position: relative;">
+    <span style="font-size: 24px;">🌐</span>
+    <div style="margin-left: 10px; position: relative; width: 250px;">
+      <input type="text" id="searchInput" placeholder="Search users..."
+        style="padding: 5px; border-radius: 5px; border: 1px solid #ccc; width: 100%; box-sizing: border-box;">
+
+      <div id="spinner" class="spinner hidden"
+        style="position: absolute; top: 8px; right: 10px; width: 16px; height: 16px; border: 2px solid #ccc; border-top: 2px solid #0073b1; border-radius: 50%; animation: spin 1s linear infinite; display: none;">
+      </div>
+
+      <ul id="suggestions" class="suggestions-list"
+        style="list-style: none; margin: 0; padding: 0; border: 1px solid #ccc; background: white; position: absolute; top: 35px; width: 100%; z-index: 10; max-height: 150px; overflow-y: auto; display: none;">
+      </ul>
+
+    </div>
+
+  </div>
+
+  <!-- Center: Navigation Links -->
+  <div class="nav-links" style="flex: 1; display: flex; justify-content: center; gap: 20px;">
+    <a class="nav-item" href="home.html">📰 News Feed</a>
+    <a class="nav-item" href="explore.html">👤 Explore</a>
+    <a class="nav-item" href="notifications.html">🔔 Notifications</a>
+    <a class="nav-item" href="friends.html">🧑‍🤝‍🧑 Friends</a>
+    <a class="nav-item" href="profile.html">👤 Profile</a>
+  </div>
+  <!-- Right: Logout Button -->
+  <div style="margin-left: auto;">
+    <button id="logout-btn"
+      style="padding: 6px 12px; border: none; background-color: #e74c3c; color: white; border-radius: 5px; cursor: pointer;">
+      🔓 Logout
+    </button>
+  </div>
+
+</div>
+
+<style>
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  #suggestions li {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+  }
+
+  #suggestions li:hover {
+    background-color: #f0f0f0;
+  }
+
+  #suggestions li strong {
+    color: #0073b1;
+  }
+</style>

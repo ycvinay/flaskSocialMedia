@@ -1,0 +1,62 @@
+/* style.css */
+
+/* Body background */
+body {
+    background: linear-gradient(to right, #3a9ab4, #cf5454, #fcb045);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Centered form container */
+  .form-container {
+    background-color: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  /* Instagram-style brand title */
+  .brand-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #262626;
+    font-family: 'Segoe UI', cursive;
+    margin-bottom: 30px;
+  }
+  
+  /* Form input fields */
+  .form-control {
+    border-radius: 8px;
+    font-size: 16px;
+    padding: 10px;
+  }
+  
+  /* Primary button (Login) */
+  .btn-primary {
+    background-color: #3897f0;
+    border: none;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .btn-primary:hover {
+    background-color: #2f82d8;
+  }
+  
+  /* Success button (Sign Up) */
+  .btn-success {
+    background-color: #28a745;
+    border: none;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .btn-success:hover {
+    background-color: #218838;
+  }
+  
+  /* Links */
+  

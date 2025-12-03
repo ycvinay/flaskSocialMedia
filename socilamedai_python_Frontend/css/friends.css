@@ -1,0 +1,214 @@
+/* Navbar */
+.navbar {
+  background-color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+
+
+body {
+  background-color: #f3f2ef;
+}
+
+.notification-card {
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: #0a66c2;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.time {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.tab-btns .btn.active {
+  background-color: #0a66c2;
+  color: white;
+}
+
+.friend-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.friend-info {
+  display: flex;
+  align-items: center;
+}
+
+.friend-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.friend-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.friend-username {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.friend-bio {
+  font-size: 14px;
+  color: #555;
+}
+
+.unfollow-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.unfollow-btn:hover {
+  background-color: #0f9d54;
+}
+
+#friends-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.friend-card {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.friend-card .card-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.friend-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+
+.friend-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.friend-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.friend-username {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.friend-bio {
+  font-size: 14px;
+  color: #555;
+}
+
+.unfollow-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.unfollow-btn:hover {
+  background-color: #0f9d54;
+}
+
+#friends-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#friends-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+#requests-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#requests-container>div {
+  width: 100%;
+  max-width: 600px;
+}
+
+#requests-container p {
+  text-align: center;
+}
+
+.request-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8f9fa;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  width: 100%;
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Sign Up</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/signup.css">
+</head>
+
+<body>
+
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="form-container col-md-5">
+      <div class="text-center brand-title mb-3 fs-3 fw-bold">Connect</div>
+      <div id="alertBox"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="mb-3">
+          <input type="text" class="form-control" id="name" placeholder="Full Name" required maxlength="30">
+          <div class="invalid-feedback">Full name must be 2-30 characters and contain only letters and spaces.</div>
+        </div>
+
+        <div class="mb-3">
+          <input type="text" class="form-control" id="username" placeholder="Username" required>
+          <div class="invalid-feedback">Username must be at least 2 characters long and contain only letters or numbers.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <input type="email" class="form-control" id="email" placeholder="Email" required>
+          <div class="invalid-feedback">Enter a valid email address.</div>
+        </div>
+
+        <div class="mb-3 position-relative">
+          <input type="password" class="form-control" id="newPassword" placeholder="Password" required>
+          <i class="bi bi-eye-slash toggle-password position-absolute" id="togglePassword"
+            style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
+          <div class="invalid-feedback">Password must be at least 6 characters.</div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 d-flex justify-content-center align-items-center"
+          id="signupBtn">
+          <span id="btnText">Sign Up</span>
+          <div id="btnSpinner" class="spinner-border spinner-border-sm text-light ms-2 d-none" role="status"></div>
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        Already have an account? <a href="login.html">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
+    <div id="signupToast" class="toast align-items-center text-bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body">✅ Successfully signed up!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+
+    <div id="signupFailToast" class="toast align-items-center text-bg-danger border-0">
+      <div class="d-flex">
+        <div class="toast-body">❌ Sign up failed. Please check your inputs.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/signup.js?v=2024120315"></script>
+
+  <script>
+    function showToast(toastId) {
+      const toastElement = document.getElementById(toastId);
+      const toast = new bootstrap.Toast(toastElement);
+      toast.show();
+    }
+  </script>
+</body>
+
+</html>

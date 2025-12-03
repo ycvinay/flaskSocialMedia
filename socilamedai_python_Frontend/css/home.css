@@ -1,0 +1,615 @@
+/* General Reset */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f2ef;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  background-color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Main Content */
+.main {
+  max-width: 600px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Start Post Box */
+.post-box {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.start-post {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.start-post input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Post Card Container */
+.post-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header: Profile Pic + Info + Follow Btn */
+.post-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.profile-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+.post-info {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+}
+
+.post-info strong {
+  font-size: 15px;
+}
+
+.post-meta {
+  font-size: 12px;
+  color: gray;
+}
+
+.follow-btn {
+  background-color: #0073b1;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.follow-btn:hover {
+  background-color: #005f94;
+}
+
+/* Post Content */
+.post-content {
+  font-size: 14px;
+  color: #444;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.emoji-icon {
+  font-size: 16px;
+}
+
+.liked-btn {
+  background-color: #a5e685 !important;
+  color: #155724 !important;
+  border: 1px solid #c3e6cb;
+}
+
+/* Action Buttons */
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.post-actions button:hover {
+  color: #0073b1;
+}
+
+.post-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  /* border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  color: #555; */
+  font-size: 14px;
+  background-color: #fafafa;
+}
+
+/* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: white;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 50%;
+  max-width: 600px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-pic {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+}
+
+.user-info h3 {
+  margin: 0;
+}
+
+.user-info p {
+  margin: 2px 0 0;
+  color: gray;
+}
+
+.modal-content textarea {
+  width: 100%;
+  margin-top: 20px;
+  height: 100px;
+  resize: none;
+  font-size: 16px;
+  padding: 10px;
+}
+
+.modal-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-footer {
+  text-align: right;
+  margin-top: 15px;
+}
+
+.modal-footer button {
+  padding: 10px 20px;
+  background-color: #0a66c2;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.modal-footer button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Modal Base Styles */
+.modal {
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Black background with opacity */
+}
+
+/* Modal Content Box */
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+/* Close Button (X) */
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: red;
+}
+
+/* Modal Header (Profile Pic + Name + Settings) */
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.modal-profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.modal-username {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+.settings-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Main Post Input Section */
+#postMainContent textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: none;
+  box-sizing: border-box;
+  /* Makes padding part of width */
+}
+
+
+#postMainContent button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #0073e6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#postMainContent button:hover {
+  background-color: #005bb5;
+}
+
+/* Post Settings Section */
+#postSettingsContent {
+  margin-top: 10px;
+}
+
+#postSettingsContent h3 {
+  margin-bottom: 10px;
+}
+
+#postSettingsContent label {
+  display: block;
+  margin: 8px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Back and Done buttons */
+.settings-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-secondary,
+.btn-primary {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: #ccc;
+  color: #333;
+}
+
+.btn-primary {
+  background-color: #0073e6;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #005bb5;
+}
+
+.btn-secondary:hover {
+  background-color: #bbb;
+}
+
+
+
+.post-actions button {
+  padding: 8px 16px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 6px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s, color 0.3s, transform 0.2s;
+}
+
+.post-actions button:hover {
+  background-color: #007bff;
+  /* Bootstrap blue */
+  color: white;
+  transform: scale(1.05);
+}
+
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dots-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 25px;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  border-radius: 5px;
+  z-index: 1000;
+  min-width: 120px;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px;
+  color: #333;
+  text-decoration: none;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f2f2f2;
+}
+
+.modal {
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  max-height: 70%;
+  overflow-y: auto;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* =========================================
+   Updated Comment Modal Styles
+   ========================================= */
+
+/* 1. The Write Comment Modal Styling */
+#commentModal .modal-content {
+  border-radius: 16px;
+  /* Smooth rounded corners */
+}
+
+#commentModal textarea {
+  font-size: 16px;
+  padding: 12px;
+  background-color: #f3f2ef !important;
+  /* Light grey background */
+  border-radius: 12px;
+  transition: background-color 0.2s;
+}
+
+#commentModal textarea:focus {
+  background-color: #fff !important;
+  /* White on focus */
+  border: 1px solid #0a66c2 !important;
+  /* Blue border on focus */
+  box-shadow: 0 0 0 4px rgba(10, 102, 194, 0.1) !important;
+}
+
+/* 2. The View Comments List Styling (Fixing Alignment) */
+#commentsList {
+  padding: 0 10px;
+}
+
+.comment-item {
+  display: flex;
+  /* Use Flexbox for perfect alignment */
+  align-items: flex-start;
+  /* Align to top */
+  gap: 12px;
+  /* Space between avatar and text */
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e0e0e0;
+  flex-shrink: 0;
+  /* Prevents avatar from squishing */
+}
+
+.comment-details {
+  background-color: #f2f2f2;
+  border-radius: 0 12px 12px 12px;
+  /* Chat bubble effect */
+  padding: 10px 14px;
+  flex-grow: 1;
+}
+
+.comment-user strong {
+  display: block;
+  font-size: 14px;
+  color: #191919;
+  margin-bottom: 2px;
+}
+
+.comment-text {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.comment-date {
+  font-size: 11px;
+  color: #666;
+  margin-top: 4px;
+  display: block;
+}
+
+.like-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.like-item img {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.likes-count,
+.comments-count {
+  cursor: pointer;
+}

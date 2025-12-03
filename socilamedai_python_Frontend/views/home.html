@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>News Feed</title>
+  <link rel="stylesheet" href="../css/home.css" />
+  <style>
+    body {
+      background: linear-gradient(120deg, #f3f2ef 60%, #eaf4fb 100%);
+      min-height: 100vh;
+    }
+
+    .main {
+      max-width: 700px;
+      margin: 40px auto 0 auto;
+      background: #fff;
+      padding: 32px 24px 24px 24px;
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(10, 102, 194, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .start-post {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(90deg, #eaf4fb 60%, #fff 100%);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(10, 102, 194, 0.06);
+      padding: 18px 18px 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    #start-post-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0a66c2;
+      box-shadow: 0 2px 8px rgba(10, 102, 194, 0.08);
+    }
+
+    .start-post input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 24px;
+      border: 1.5px solid #e0e0e0;
+      font-size: 16px;
+      background: #f8fafc;
+      transition: border 0.2s;
+    }
+
+    .start-post input:focus {
+      border: 1.5px solid #0a66c2;
+      outline: none;
+      background: #fff;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 0;
+      border-top: 1px solid #eaeaea;
+      padding-top: 12px;
+      gap: 10px;
+    }
+
+    .post-actions button {
+      background: linear-gradient(90deg, #0a66c2 60%, #3897f0 100%);
+      color: #fff;
+      border: none;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(10, 102, 194, 0.08);
+    }
+
+    .post-actions button:hover {
+      background: linear-gradient(90deg, #3897f0 60%, #0a66c2 100%);
+      box-shadow: 0 4px 16px rgba(10, 102, 194, 0.15);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 700px) {
+      .main {
+        max-width: 99vw;
+        padding: 0 2vw;
+        border-radius: 8px;
+      }
+
+      .start-post {
+        padding: 10px 2vw 8px 2vw;
+        border-radius: 8px;
+      }
+
+      #start-post-avatar {
+        width: 38px;
+        height: 38px;
+      }
+
+      .post-actions button {
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- In your main HTML -->
+  <div id="navbar-placeholder"></div>
+
+  <script>
+    fetch('nav_bar.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar-placeholder').innerHTML = data;
+
+        // Initialize search logic (your existing function)
+        if (typeof initNavbarSearch === "function") {
+          initNavbarSearch();
+        }
+
+        // Highlight active nav link after DOM insertion
+        setTimeout(function () {
+          const path = window.location.pathname.split('/').pop(); // e.g., 'home.html'
+          const navLinks = document.querySelectorAll('.nav-item');
+          navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href === path) {
+              link.classList.add('active');
+            }
+          });
+          // Logout button
+          document.getElementById('logout-btn')?.addEventListener('click', () => {
+            localStorage.clear();
+            window.location.href = 'login.html';
+          });
+        }, 100);
+      });
+  </script>
+
+
+  <script src="../js/navbarSearch.js"></script>
+
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="start-post">
+      <img id="start-post-avatar" src="../images/default_profile.png" alt="User" />
+      <input type="text" placeholder="Start a post" id="postInput" />
+    </div>
+
+    <div class="post-actions">
+      <button onclick="handleAction('photo')">📷 Photo</button>
+      <button onclick="handleAction('video')">🎥 Video</button>
+      <button onclick="handleAction('article')">📝 Write article</button>
+    </div>
+
+    <input type="file" id="photoInput" accept="image/*" style="display: none;" />
+
+    <div id="photoPreviewContainer" class="card mt-2" style="display: none;">
+      <img id="photoPreview" class="card-img-top" src="" alt="Preview" />
+    </div>
+
+    <!-- Post Feed -->
+    <div id="posts-container"></div>
+  </div>
+
+  <!-- Modal -->
+  <div id="postModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+
+      <div class="modal-header">
+        <img id="modalProfilePic" src="" alt="User" class="modal-profile-pic" />
+        <span id="modalUsername" class="modal-username"></span>
+        <button class="settings-btn" id="openSettings">⚙️</button>
+      </div>
+
+      <div id="postMainContent">
+        <h3>Create Post</h3>
+        <textarea id="postText" placeholder="What's on your mind?"></textarea>
+
+        <!-- Image Attachment -->
+        <!-- In your modal, under #postMainContent -->
+        <div class="image-upload mt-2">
+          <label for="imageInput" class="btn btn-sm btn-outline-secondary">📎 Attach Image</label>
+          <input type="file" id="imageInput" accept="image/*" style="display: none;">
+          <img id="imagePreview" src="" style="display: none; max-width: 100%; margin-top: 10px; border-radius: 6px;" />
+        </div>
+
+
+        <button class="btn btn-primary mt-3" id="submitPost">Post</button>
+      </div>
+
+      <div id="postSettingsContent" style="display: none;">
+        <h3>Post Settings</h3>
+        <label><input type="radio" name="visibility" value="everyone" checked> Everyone</label><br>
+        <label><input type="radio" name="visibility" value="connections"> Only Connections</label><br>
+        <label><input type="radio" name="visibility" value="selected"> Selected Ones</label><br>
+
+        <div class="settings-actions mt-3">
+          <button class="btn btn-secondary" id="settingsBack">Back</button>
+          <button class="btn btn-primary" id="settingsDone">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </div>
+
+  <!-- Comment Modal -->
+  <div class="modal fade" id="commentModal" tabindex="-1" aria-labelledby="commentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0">
+          <h5 class="modal-title fw-bold" id="commentModalLabel">Reply to post</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="d-flex align-items-start gap-3">
+            <img src="../images/default_profile.png" alt="User" class="rounded-circle border"
+              style="width: 40px; height: 40px; object-fit: cover;">
+
+            <div class="w-100">
+              <textarea id="commentInput" class="form-control border-0 bg-light" rows="4"
+                placeholder="What are your thoughts?" style="resize: none; box-shadow: none;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top-0 pt-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold"
+            onclick="submitComment()">Post</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Likes Modal -->
+  <div id="likesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('likesModal').style.display='none'">&times;</span>
+      <h2>Likes</h2>
+      <div id="likesList"></div>
+    </div>
+  </div>
+
+  <!-- Comments Modal -->
+  <div id="commentsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('commentsModal').style.display='none'">&times;</span>
+      <h2>Comments</h2>
+      <div id="commentsList"></div>
+    </div>
+  </div>
+
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="../js/home.js"></script>
+
+</body>
+
+</html>
